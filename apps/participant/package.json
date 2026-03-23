@@ -1,0 +1,40 @@
+{
+  "name": "@hatch/participant",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf .next node_modules"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hatch/supabase": "workspace:*",
+    "@hatch/types": "workspace:*",
+    "@hatch/ui": "workspace:*",
+    "@supabase/ssr": "0.9.0",
+    "@supabase/supabase-js": "2.99.3",
+    "@tanstack/react-form": "^1.28.5",
+    "@tanstack/react-query": "^5.95.0",
+    "@tanstack/react-query-devtools": "^5.95.0",
+    "@tanstack/zod-form-adapter": "^0.42.1",
+    "gsap": "^3.14.2",
+    "lucide-react": "^0.577.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@hatch/eslint-config": "workspace:*",
+    "@hatch/typescript-config": "workspace:*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

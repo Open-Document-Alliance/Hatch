@@ -1,0 +1,10 @@
+{
+  "extends": "@hatch/typescript-config/library.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": true
+  },
+  "include": ["src"]
+}

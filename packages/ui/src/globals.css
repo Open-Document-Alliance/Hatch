@@ -1,0 +1,318 @@
+/* ================================================================
+   HATCH DESIGN SYSTEM
+   packages/ui/src/globals.css
+
+   To rebrand: edit § PERSONALITY, § COLOR PALETTE, and fonts
+   in apps/*/src/app/layout.tsx. See docs/CUSTOMIZATION.md.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   § PERSONALITY
+   ---------------------------------------------------------------- */
+
+:root {
+  --radius-base: 0.75rem;
+  --shadow-offset: 0px;
+  --shadow-blur: 0px;
+  --grid-size: 0px;
+}
+
+/* ----------------------------------------------------------------
+   § COLOR PALETTE
+   Using @theme (NOT @theme inline) so Tailwind generates
+   var(--color-*) references in utility classes. This is what
+   makes runtime theme switching work.
+   ---------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-black: oklch(0.11 0 0);
+  --color-white: oklch(0.97 0 0);
+
+  --color-background: oklch(0.11 0 0);
+  --color-foreground: oklch(0.90 0 0);
+  --color-card: oklch(0.15 0 0);
+  --color-card-foreground: oklch(0.90 0 0);
+  --color-popover: oklch(0.15 0 0);
+  --color-popover-foreground: oklch(0.90 0 0);
+
+  --color-primary: oklch(0.90 0 0);
+  --color-primary-foreground: oklch(0.11 0 0);
+
+  --color-secondary: oklch(0.17 0 0);
+  --color-secondary-foreground: oklch(0.65 0 0);
+
+  --color-accent: oklch(0.17 0 0);
+  --color-accent-foreground: oklch(0.90 0 0);
+
+  --color-muted: oklch(0.17 0 0);
+  --color-muted-foreground: oklch(0.55 0 0);
+
+  --color-destructive: oklch(0.45 0 0);
+  --color-destructive-foreground: oklch(0.90 0 0);
+  --color-success: oklch(0.75 0 0);
+  --color-success-foreground: oklch(0.11 0 0);
+  --color-warning: oklch(0.65 0 0);
+  --color-warning-foreground: oklch(0.11 0 0);
+
+  --color-border: oklch(0.90 0 0 / 0.18);
+  --color-input: oklch(0.90 0 0 / 0.20);
+  --color-ring: oklch(0.90 0 0);
+
+  --color-sidebar: oklch(0.09 0 0);
+  --color-sidebar-foreground: oklch(0.50 0 0);
+  --color-sidebar-accent: oklch(0.15 0 0);
+  --color-sidebar-accent-foreground: oklch(0.90 0 0);
+  --color-sidebar-border: oklch(0.90 0 0 / 0.06);
+  --color-sidebar-ring: oklch(0.90 0 0);
+  --color-sidebar-primary: oklch(0.17 0 0);
+  --color-sidebar-primary-foreground: oklch(0.90 0 0);
+
+  --color-chart-1: oklch(0.90 0 0);
+  --color-chart-2: oklch(0.70 0 0);
+  --color-chart-3: oklch(0.52 0 0);
+  --color-chart-4: oklch(0.36 0 0);
+  --color-chart-5: oklch(0.22 0 0);
+
+  --radius-sm: calc(var(--radius-base) * 0.5);
+  --radius-md: calc(var(--radius-base) * 0.67);
+  --radius-lg: var(--radius-base);
+  --radius-xl: calc(var(--radius-base) * 1.33);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", monospace;
+}
+
+/* ----------------------------------------------------------------
+   § DARK THEME — effect variables (colors come from @theme)
+   ---------------------------------------------------------------- */
+
+:root,
+:root[data-theme="dark"] {
+  --shadow-card: none;
+  --shadow-panel: none;
+  --inset-glow: none;
+
+  --grid-line-color: oklch(0.90 0 0 / 0.03);
+  --page-gradient-from: oklch(0.11 0 0);
+  --page-gradient-to: oklch(0.10 0 0);
+  --autofill-bg: oklch(0.15 0 0);
+
+  --surface-from: oklch(0.15 0 0);
+  --surface-to: oklch(0.13 0 0);
+
+  --wire-bg: oklch(0.13 0 0);
+  --wire-border: oklch(0.90 0 0 / 0.10);
+  --wire-header-from: oklch(0.16 0 0);
+  --wire-header-to: oklch(0.13 0 0);
+  --wire-header-accent: oklch(0.90 0 0 / 0.04);
+
+  --wordmark-stroke: oklch(0.90 0 0 / 0.12);
+  --scanline-opacity: 0;
+  --scanline-color: transparent;
+  --noise-opacity: 0;
+  --noise-color: transparent;
+  --noise-blend: screen;
+}
+
+/* ----------------------------------------------------------------
+   § LIGHT THEME — override ALL color tokens + effect variables
+   ---------------------------------------------------------------- */
+
+:root[data-theme="light"] {
+  --color-background: oklch(0.975 0 0);
+  --color-foreground: oklch(0.15 0 0);
+
+  --color-card: oklch(1.0 0 0);
+  --color-card-foreground: oklch(0.15 0 0);
+
+  --color-popover: oklch(1.0 0 0);
+  --color-popover-foreground: oklch(0.15 0 0);
+
+  --color-primary: oklch(0.15 0 0);
+  --color-primary-foreground: oklch(0.975 0 0);
+
+  --color-secondary: oklch(0.94 0 0);
+  --color-secondary-foreground: oklch(0.35 0 0);
+
+  --color-muted: oklch(0.94 0 0);
+  --color-muted-foreground: oklch(0.45 0 0);
+
+  --color-accent: oklch(0.94 0 0);
+  --color-accent-foreground: oklch(0.15 0 0);
+
+  --color-destructive: oklch(0.30 0 0);
+  --color-destructive-foreground: oklch(0.975 0 0);
+
+  --color-success: oklch(0.28 0 0);
+  --color-success-foreground: oklch(0.975 0 0);
+
+  --color-warning: oklch(0.30 0 0);
+  --color-warning-foreground: oklch(0.975 0 0);
+
+  --color-border: oklch(0.15 0 0 / 0.18);
+  --color-input: oklch(0.15 0 0 / 0.20);
+  --color-ring: oklch(0.15 0 0);
+
+  --color-sidebar: oklch(0.97 0 0);
+  --color-sidebar-foreground: oklch(0.40 0 0);
+  --color-sidebar-accent: oklch(0.94 0 0);
+  --color-sidebar-accent-foreground: oklch(0.15 0 0);
+  --color-sidebar-border: oklch(0.15 0 0 / 0.06);
+  --color-sidebar-ring: oklch(0.15 0 0);
+  --color-sidebar-primary: oklch(0.94 0 0);
+  --color-sidebar-primary-foreground: oklch(0.15 0 0);
+
+  --color-chart-1: oklch(0.15 0 0);
+  --color-chart-2: oklch(0.30 0 0);
+  --color-chart-3: oklch(0.48 0 0);
+  --color-chart-4: oklch(0.64 0 0);
+  --color-chart-5: oklch(0.78 0 0);
+
+  --shadow-card: none;
+  --shadow-panel: none;
+  --inset-glow: none;
+
+  --grid-line-color: oklch(0.15 0 0 / 0.04);
+  --page-gradient-from: oklch(0.975 0 0);
+  --page-gradient-to: oklch(0.96 0 0);
+  --autofill-bg: oklch(0.94 0 0);
+
+  --surface-from: oklch(1.0 0 0);
+  --surface-to: oklch(0.97 0 0);
+
+  --wire-bg: oklch(1.0 0 0);
+  --wire-border: oklch(0.15 0 0 / 0.10);
+  --wire-header-from: oklch(0.97 0 0);
+  --wire-header-to: oklch(1.0 0 0);
+  --wire-header-accent: oklch(0.15 0 0 / 0.03);
+
+  --wordmark-stroke: oklch(0.15 0 0 / 0.08);
+  --scanline-opacity: 0;
+  --scanline-color: transparent;
+  --noise-opacity: 0;
+  --noise-color: transparent;
+  --noise-blend: multiply;
+}
+
+/* ----------------------------------------------------------------
+   § BASE STYLES
+   ---------------------------------------------------------------- */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: -0.01em;
+    background-image:
+      linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px),
+      linear-gradient(180deg, var(--page-gradient-from), var(--page-gradient-to));
+    background-size:
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size),
+      100% 100%;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: currentColor;
+    -webkit-box-shadow: 0 0 0 1000px var(--autofill-bg) inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  button, a, [role="button"], [type="button"],
+  [type="submit"], [type="reset"], select,
+  label[for], summary {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ----------------------------------------------------------------
+   § EFFECT CLASSES
+   ---------------------------------------------------------------- */
+
+.surface-panel {
+  background: linear-gradient(180deg, var(--surface-from), var(--surface-to));
+}
+
+.wire-window {
+  position: relative;
+  background: var(--wire-bg);
+  border: 1px solid var(--wire-border);
+}
+
+.wire-window::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2.25rem;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    linear-gradient(90deg, var(--wire-header-accent), transparent 22%),
+    linear-gradient(180deg, var(--wire-header-from), var(--wire-header-to));
+}
+
+.wire-window-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+.outline-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--wordmark-stroke);
+  text-stroke: 1.2px var(--wordmark-stroke);
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, transparent 3px, var(--scanline-color) 4px);
+  background-size: 100% 4px;
+  opacity: var(--scanline-opacity);
+}
+
+.noise-overlay { position: relative; }
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--noise-color) 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+  mix-blend-mode: var(--noise-blend);
+  opacity: var(--noise-opacity);
+}
